@@ -40,7 +40,7 @@ export function InvoiceModal({ invoice, settings, onClose, onMarkPaid, onDuplica
     >
       <div className="print-invoice">
         <div className="receipt-brand">
-          <span className="brand-mark"><img src="/hunner-logo.png" alt="Hunner Bakery logo" /></span>
+          <span className="brand-mark"><img src={`${import.meta.env.BASE_URL}hunner-logo.png`} alt="Hunner Bakery logo" /></span>
           <div>
             <strong>{settings.businessName}</strong>
             <small>{settings.tagline}</small>

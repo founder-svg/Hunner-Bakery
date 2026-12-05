@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Check, FileText, Mail, MapPin, Phone, ShoppingBag } from 'lucide-react';
 import { formatDate, formatDateTime, initials, money, sum } from '../lib/utils.js';
-import { Field, IconButton, Modal, StatusPill } from './ui.jsx';
+import { Field, Modal, StatusPill } from './ui.jsx';
 
 const avatarColors = ['peach', 'purple', 'blue', 'green', 'orange'];
 

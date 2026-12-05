@@ -69,7 +69,7 @@ export function Sidebar({ active, onNavigate, settings, invoices, products, onOp
           onNavigate('dashboard');
         }}
       >
-        <span className="brand-mark"><img src="/hunner-logo.png" alt="Hunner Bakery logo" /></span>
+        <span className="brand-mark"><img src={`${import.meta.env.BASE_URL}hunner-logo.png`} alt="Hunner Bakery logo" /></span>
         <span className="brand-copy">
           <strong>hunner</strong>
           <small>{settings.tagline}</small>

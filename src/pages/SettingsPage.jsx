@@ -126,7 +126,7 @@ export default function SettingsPage({ settings, onSave, onReset, showToast }) {
             <>
               <div className="panel-heading">
                 <div><h2>Business profile</h2><p>How customers see your bakery on their invoices.</p></div>
-                <span className="settings-logo"><img src="/hunner-logo.png" alt="Hunner Bakery logo" /></span>
+                <span className="settings-logo"><img src={`${import.meta.env.BASE_URL}hunner-logo.png`} alt="Hunner Bakery logo" /></span>
               </div>
               <div className="settings-form">
                 <Field label="Business name"><input value={draft.businessName} onChange={(event) => update({ businessName: event.target.value })} /></Field>

@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
   ArrowRight,
-  ArrowUpRight,
   BarChart3,
   Download,
   Package,
