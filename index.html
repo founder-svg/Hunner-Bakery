@@ -5,13 +5,131 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f7f6f2" />
     <meta name="description" content="Hunner Bakery billing and invoice management demo." />
+    <meta http-equiv="Cache-Control" content="no-cache" />
     <title>Hunner Bakery — Billing</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      #boot-screen {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 24px;
+        text-align: center;
+        background: #f7f6f2;
+        color: #242a25;
+        font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      }
+      #boot-screen .boot-mark {
+        display: grid;
+        place-items: center;
+        width: 56px;
+        height: 56px;
+        margin-bottom: 6px;
+        border-radius: 16px;
+        background: #355a46;
+        color: #fbf8f0;
+        font: 800 30px/1 Georgia, serif;
+        box-shadow: 0 12px 30px rgba(53, 90, 70, 0.2);
+      }
+      #boot-screen strong {
+        font: 800 20px/1.2 'Manrope', 'DM Sans', sans-serif;
+        letter-spacing: -0.4px;
+      }
+      #boot-screen p {
+        max-width: 380px;
+        margin: 0;
+        color: #6f756d;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      #boot-screen button {
+        margin-top: 8px;
+        padding: 10px 18px;
+        border: 0;
+        border-radius: 9px;
+        background: #355a46;
+        color: #fff;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      #boot-screen button:hover { background: #294a38; }
+      #boot-screen.boot-error .boot-mark { background: #b4553d; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div id="boot-screen">
+        <span class="boot-mark">H</span>
+        <strong>Hunner Bakery</strong>
+        <p id="boot-message">Warming the ovens…</p>
+        <button id="boot-button" type="button" hidden>Reload the latest version</button>
+        <noscript><p>JavaScript is required to use this demo. Please enable it and reload the page.</p></noscript>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var screen = document.getElementById('boot-screen');
+        var message = document.getElementById('boot-message');
+        var button = document.getElementById('boot-button');
+        var params = new URLSearchParams(window.location.search);
+        var recovered = params.get('recover') === '1';
+
+        function mounted() {
+          return Boolean(document.querySelector('.app-shell'));
+        }
+
+        function showError() {
+          if (!screen || mounted()) return;
+          screen.classList.add('boot-error');
+          if (message) {
+            message.textContent = 'The app could not finish loading. This usually happens after a new update — reload to get the latest version.';
+          }
+          if (button) button.hidden = false;
+        }
+
+        function reloadFresh() {
+          if (mounted()) return;
+          if (recovered) {
+            showError();
+            return;
+          }
+          var url = new URL(window.location.href);
+          url.searchParams.set('recover', '1');
+          url.searchParams.set('v', String(Date.now()));
+          window.location.replace(url.toString());
+        }
+
+        window.addEventListener('error', function (event) {
+          var target = event.target;
+          if (target && (target.tagName === 'SCRIPT' || target.tagName === 'LINK')) {
+            reloadFresh();
+          }
+        }, true);
+
+        if (button) {
+          button.addEventListener('click', function () {
+            var url = new URL(window.location.href);
+            url.searchParams.set('v', String(Date.now()));
+            window.location.replace(url.toString());
+          });
+        }
+
+        window.setTimeout(function () {
+          if (!mounted()) {
+            if (recovered) showError();
+            else reloadFresh();
+          }
+        }, 8000);
+      })();
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

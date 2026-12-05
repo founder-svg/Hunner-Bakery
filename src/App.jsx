@@ -24,6 +24,9 @@ const STORAGE_KEYS = {
   settings: 'hunner.settings.v3',
 };
 
+const isList = (value) => Array.isArray(value) && value.every((item) => item && typeof item === 'object');
+const isSettingsObject = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+
 const pageTitles = {
   dashboard: 'Overview',
   sale: 'New sale',
@@ -36,16 +39,19 @@ const pageTitles = {
 
 export default function App() {
   const [active, setActive] = useState('dashboard');
-  const [products, setProducts] = usePersistentState(STORAGE_KEYS.products, seedProducts);
-  const [customers, setCustomers] = usePersistentState(STORAGE_KEYS.customers, seedCustomers);
-  const [invoices, setInvoices] = usePersistentState(STORAGE_KEYS.invoices, seedInvoices);
-  const [storedSettings, setStoredSettings] = usePersistentState(STORAGE_KEYS.settings, defaultSettings);
+  const [products, setProducts] = usePersistentState(STORAGE_KEYS.products, seedProducts, isList);
+  const [customers, setCustomers] = usePersistentState(STORAGE_KEYS.customers, seedCustomers, isList);
+  const [invoices, setInvoices] = usePersistentState(STORAGE_KEYS.invoices, seedInvoices, isList);
+  const [storedSettings, setStoredSettings] = usePersistentState(STORAGE_KEYS.settings, defaultSettings, isSettingsObject);
 
   const settings = useMemo(() => ({
     ...defaultSettings,
     ...storedSettings,
-    notifications: { ...defaultSettings.notifications, ...storedSettings?.notifications },
-    methods: storedSettings?.methods?.length ? storedSettings.methods : defaultSettings.methods,
+    notifications: {
+      ...defaultSettings.notifications,
+      ...(storedSettings?.notifications && typeof storedSettings.notifications === 'object' ? storedSettings.notifications : {}),
+    },
+    methods: Array.isArray(storedSettings?.methods) && storedSettings.methods.length ? storedSettings.methods : defaultSettings.methods,
     team: Array.isArray(storedSettings?.team) ? storedSettings.team : defaultSettings.team,
   }), [storedSettings]);
 

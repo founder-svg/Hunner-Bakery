@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
 
-export function usePersistentState(key, initialValue) {
+export function usePersistentState(key, initialValue, validate) {
   const [value, setValue] = useState(() => {
     try {
       const saved = window.localStorage.getItem(key);
-      if (saved) return JSON.parse(saved);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (!validate || validate(parsed)) return parsed;
+      }
     } catch {
       // Ignore malformed or unavailable storage and fall back to demo data.
     }
