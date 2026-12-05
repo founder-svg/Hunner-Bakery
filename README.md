@@ -2,6 +2,8 @@
 
 A warm, desktop-first billing and invoice-management frontend for a neighbourhood bakery. It is a fully interactive demo: ring up sales, manage the menu and stock, keep customer profiles, track invoices, read live reports and customise the business settings.
 
+**Live demo:** [founder-svg.github.io/Hunner-Bakery](https://founder-svg.github.io/Hunner-Bakery/)
+
 > **Frontend demo only.** Everything is stored in the browser's `localStorage`; there is no server, authentication or live database yet. The PostgreSQL schema in [`database/schema.sql`](database/schema.sql) is the starting point for the backend.
 
 ![Dashboard overview](docs/preview-dashboard.png)
