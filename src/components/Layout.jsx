@@ -20,8 +20,10 @@ import {
   Users,
 } from 'lucide-react';
 import { formatDateTime, initials, money } from '../lib/utils.js';
+import { WIXFOX, wixfoxWhatsAppUrl } from '../lib/brand.js';
 import { useClickOutside } from '../hooks/useClickOutside.js';
 import { IconButton } from './ui.jsx';
+import { WixfoxMark } from './WixfoxMark.jsx';
 
 export const workspaceNav = [
   { id: 'dashboard', label: 'Overview', icon: Home },
@@ -111,20 +113,20 @@ export function Sidebar({ active, onNavigate, settings, invoices, products, onOp
 
       <a
         className="tech-partner-card"
-        href="https://www.wixfox.com/"
+        href={wixfoxWhatsAppUrl('sidebar')}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Technology partner Wixfox Technologies, visit www.wixfox.com"
+        aria-label="Built by WixFox Digital Solutions — book a free demo on WhatsApp"
       >
         <span className="tech-partner-heading">
-          <span><Sparkles size={13} /> TECHNOLOGY PARTNER</span>
+          <span><Sparkles size={13} /> BUILT BY WIXFOX</span>
           <ExternalLink size={14} aria-hidden="true" />
         </span>
         <span className="tech-partner-content">
-          <span className="tech-partner-logo" aria-hidden="true">🦊</span>
+          <span className="tech-partner-logo" aria-hidden="true"><WixfoxMark size={26} /></span>
           <span className="tech-partner-copy">
-            <strong>Wixfox Technologies</strong>
-            <small>www.wixfox.com</small>
+            <strong>{WIXFOX.name}</strong>
+            <small>Get a billing app like this →</small>
           </span>
         </span>
       </a>
@@ -435,7 +437,18 @@ export function Footer({ onOpenHelp }) {
   return (
     <footer className="app-footer">
       <span>© {new Date().getFullYear()} {`Hunner Bakery`}</span>
-      <span>Made with a little extra butter <b>♡</b></span>
+      <a
+        className="app-footer-partner"
+        href={wixfoxWhatsAppUrl('footer')}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Built by WixFox Digital Solutions — get a custom billing system on WhatsApp"
+      >
+        <WixfoxMark size={18} />
+        <span>Powered by <strong>{WIXFOX.shortName}</strong></span>
+        <em>Get a billing app like this</em>
+        <ArrowRight size={13} aria-hidden="true" />
+      </a>
       <button onClick={onOpenHelp}><CircleHelp size={14} /> Help & support</button>
     </footer>
   );

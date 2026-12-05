@@ -2,7 +2,7 @@
 
 A warm, desktop-first billing and invoice-management frontend for a neighbourhood bakery. It is a fully interactive demo: ring up sales, manage the menu and stock, keep customer profiles, track invoices, read live reports and customise the business settings.
 
-**Live demo:** [founder-svg.github.io/Hunner-Bakery](https://founder-svg.github.io/Hunner-Bakery/)
+**Live demo:** [founder-svg.github.io/Hunner-Bakery](https://founder-svg.github.io/Hunner-Bakery/) · **Built by:** [WixFox Digital Solutions](https://www.wixfox.com/?utm_source=github&utm_medium=readme&utm_campaign=hunner_bakery)
 
 > **Frontend demo only.** Everything is stored in the browser's `localStorage`; there is no server, authentication or live database yet. The PostgreSQL schema in [`database/schema.sql`](database/schema.sql) is the starting point for the backend.
 
@@ -18,10 +18,23 @@ A warm, desktop-first billing and invoice-management frontend for a neighbourhoo
 - **Reports** — sales, product, customer and payment tabs with live calculations and per-tab CSV export.
 - **Settings** — business profile, invoice numbering, GST and payment methods, team roles, notification toggles and demo reset.
 - **Workspace polish** — global search (`Ctrl/Cmd + K`), notifications panel, toasts, confirm dialogs, keyboard shortcuts, responsive layout and print styles.
+- **Built-in lead capture** — every completed sale ends with a WixFox “want a billing system like this?” block on the receipt, backed by a tracked WhatsApp demo CTA, website and phone number.
 
 ![Point of sale](docs/preview-sale.png)
 
 ![Invoices](docs/preview-invoices.png)
+
+## Built by WixFox Digital Solutions
+
+This workspace is designed and developed by [WixFox Digital Solutions](https://www.wixfox.com/?utm_source=github&utm_medium=readme&utm_campaign=hunner_bakery) — a results-driven web, AI and custom-software studio.
+
+Every printed receipt includes a conversion-focused partner block with a **Book a free demo** WhatsApp CTA, so each bill doubles as a lead-generation touchpoint for the business software.
+
+![Receipt with WixFox branding](docs/preview-receipt.png)
+
+Want a billing app, ERP, customer portal or WhatsApp automation for your business?
+
+**[Book a free demo](https://wa.me/918511083277?text=Hi%20WixFox!%20I%20saw%20the%20Hunner%20Bakery%20billing%20demo%20and%20want%20a%20similar%20system%20for%20my%20business.)** · [www.wixfox.com](https://www.wixfox.com/) · +91 85110 83277 · teamwixfox@gmail.com
 
 ## Run locally
 
@@ -54,6 +67,7 @@ src/
   data/seed.js             deterministic sample products, customers and invoices
   hooks/                   localStorage persistence and click-outside helper
   lib/utils.js             money, dates, CSV export and helpers
+  lib/brand.js             WixFox contact details and tracked CTA links
   pages/                   dashboard, sale, invoices, products, customers, reports, settings
   index.css                design system, responsive and print styles
 database/
