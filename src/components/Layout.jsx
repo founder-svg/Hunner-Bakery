@@ -202,16 +202,19 @@ function SearchResults({ query, invoices, customers, products, onPick }) {
       {pageHits.length > 0 && (
         <div className="search-group">
           <span className="search-group-label">GO TO</span>
-          {pageHits.map((page) => (
-            <button key={page.id} onClick={() => onPick({ type: 'page', item: page })}>
-              <span className="search-result-icon blue"><page.icon size={15} /></span>
-              <span className="search-result-copy">
-                <strong>{page.label}</strong>
-                <small>Open this workspace</small>
-              </span>
-              <ChevronRight size={14} />
-            </button>
-          ))}
+          {pageHits.map((page) => {
+            const PageIcon = page.icon;
+            return (
+              <button key={page.id} onClick={() => onPick({ type: 'page', item: page })}>
+                <span className="search-result-icon blue"><PageIcon size={15} /></span>
+                <span className="search-result-copy">
+                  <strong>{page.label}</strong>
+                  <small>Open this workspace</small>
+                </span>
+                <ChevronRight size={14} />
+              </button>
+            );
+          })}
         </div>
       )}
       <div className="search-hint"><kbd>↵</kbd> open first result <span>·</span> <kbd>esc</kbd> close</div>
