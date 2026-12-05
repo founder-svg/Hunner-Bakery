@@ -9,7 +9,7 @@ import {
   ChevronRight,
   CircleHelp,
   Clock3,
-  Ellipsis,
+  ExternalLink,
   FileText,
   Home,
   Package,
@@ -109,14 +109,25 @@ export function Sidebar({ active, onNavigate, settings, invoices, products, onOp
         <button onClick={onOpenHelp}><CircleHelp size={15} /> Help & shortcuts</button>
       </div>
 
-      <button className="profile-button" onClick={() => onNavigate('settings')}>
-        <span className="profile-avatar">RK</span>
-        <span className="profile-copy">
-          <strong>Riya Kapoor</strong>
-          <small>Store owner</small>
+      <a
+        className="tech-partner-card"
+        href="https://www.wixfox.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Technology partner Wixfox Technologies, visit www.wixfox.com"
+      >
+        <span className="tech-partner-heading">
+          <span><Sparkles size={13} /> TECHNOLOGY PARTNER</span>
+          <ExternalLink size={14} aria-hidden="true" />
         </span>
-        <Ellipsis size={18} />
-      </button>
+        <span className="tech-partner-content">
+          <span className="tech-partner-logo" aria-hidden="true">🦊</span>
+          <span className="tech-partner-copy">
+            <strong>Wixfox Technologies</strong>
+            <small>www.wixfox.com</small>
+          </span>
+        </span>
+      </a>
     </aside>
   );
 }
